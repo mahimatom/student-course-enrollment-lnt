@@ -1,0 +1,56 @@
+<h2>Enroll Using Reactive Forms</h2>
+
+<div *ngIf="successMessage" class="success-message">
+  {{ successMessage }}
+</div>
+
+<form [formGroup]="enrollmentForm" (ngSubmit)="onSubmit()" class="enrollment-form">
+  <div class="form-group">
+    <label for="studentId">Select Student:</label>
+    <select 
+      id="studentId"
+      formControlName="studentId" 
+      class="form-control"
+    >
+      <option value="">Choose a student</option>
+      <option *ngFor="let student of students" [value]="student.id">
+        {{ student.name }} ({{ student.email }})
+      </option>
+    </select>
+    <div *ngIf="submitted && f['studentId'].errors" class="error-message">
+      Student selection is required
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="courseId">Select Course:</label>
+    <select 
+      id="courseId"
+      formControlName="courseId" 
+      class="form-control"
+    >
+      <option value="">Choose a course</option>
+      <option *ngFor="let course of courses" [value]="course.id">
+        {{ course.title }} ({{ course.seats }} seats available)
+      </option>
+    </select>
+    <div *ngIf="submitted && f['courseId'].errors" class="error-message">
+      Course selection is required
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="enrollmentDate">Enrollment Date:</label>
+    <input 
+      id="enrollmentDate"
+      type="date" 
+      formControlName="enrollmentDate" 
+      class="form-control"
+    >
+    <div *ngIf="submitted && f['enrollmentDate'].errors" class="error-message">
+      Enrollment date is required
+    </div>
+  </div>
+
+  <button type="submit" class="submit-btn">Enroll Student</button>
+</form>

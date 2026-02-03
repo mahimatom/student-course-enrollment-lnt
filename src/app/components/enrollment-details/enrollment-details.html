@@ -1,0 +1,35 @@
+<h2>Enrollment Details</h2>
+
+<div *ngIf="isLoading" class="loading">Loading enrollment details...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div *ngIf="!isLoading && enrollments.length > 0" class="enrollments-table-container">
+  <table class="enrollments-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Student</th>
+        <th>Course</th>
+        <th>Enrollment Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of enrollments" [ngClass]="'status-' + e.status">
+        <td>{{ e.id }}</td>
+        <td>{{ e.studentName }}</td>
+        <td>{{ e.courseName }}</td>
+        <td>{{ e.enrollmentDate | date:'shortDate' }}</td>
+        <td>
+          <span [ngClass]="'status-badge status-' + e.status">
+            {{ e.status | uppercase }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div *ngIf="!isLoading && enrollments.length === 0" class="no-data">
+  No enrollments found.
+</div>
